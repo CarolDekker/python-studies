@@ -1,47 +1,47 @@
-# Exercício - sistema de perguntas e respostas 
-# Objetivo: Atividade utilizando dicionario
+# Quiz exercise: multiple-choice questions stored in a list of dictionaries.
+# Goal: practice dictionaries, lists, enumerate() and input validation.
 
-
-perguntas = [
+questions = [
     {
-        'Pergunta': 'Quanto é 2+2?',
-        'Opções': ['1', '3', '4', '5'],
-        'Resposta': '4',
+        "question": "What is 2 + 2?",
+        "options": ["1", "3", "4", "5"],
+        "answer": "4",
     },
     {
-        'Pergunta': 'Quanto é 5*5?',
-        'Opções': ['25', '55', '10', '51'],
-        'Resposta': '25',
+        "question": "What is 5 * 5?",
+        "options": ["25", "55", "10", "51"],
+        "answer": "25",
     },
     {
-        'Pergunta': 'Quanto é 10/2?',
-        'Opções': ['4', '5', '2', '1'],
-        'Resposta': '5',
+        "question": "What is 10 / 2?",
+        "options": ["4", "5", "2", "1"],
+        "answer": "5",
     },
 ]
-certas = 0
-for item in perguntas:
-    print(item['Pergunta'])
-    for posicao, opcao in enumerate(item['Opções']): #enumerate permite adicionar numeros posicionais
 
-        print(f'{posicao}) {opcao}')
-        if opcao == item['Resposta']:
-            pos_certa = posicao
-            
-    resposta = input("Escolha uma opção: ")
-    
-    if resposta.isdigit():
-        r = int(resposta)
-        if r > len(item['Opções']) and r <=0:
-            print("APENAS OPÇÕES 0 À 3!!!")
-        else:
-            if r == pos_certa:
-                certas = certas + 1
-                print("CERTA RESPOSTA!!")
-            else:
-                print("ERROOOUU")
-    else:
-        print("APENAS NÚMEROS!")
+correct = 0
+for item in questions:
+    print(item["question"])
+    # enumerate() returns (position, value) pairs
+    for position, option in enumerate(item["options"]):
+        print(f"{position}) {option}")
+        if option == item["answer"]:
+            correct_position = position
+
+    reply = input("Choose an option: ")
+
+    if not reply.isdigit():
+        print("Numbers only!")
         break
-print (f'TOTAL: {certas}/3')
 
+    choice = int(reply)
+    last_option = len(item["options"]) - 1
+    if choice < 0 or choice > last_option:
+        print(f"Only options 0 to {last_option}!")
+    elif choice == correct_position:
+        correct += 1
+        print("Correct!")
+    else:
+        print("Wrong answer.")
+
+print(f"TOTAL: {correct}/{len(questions)}")
